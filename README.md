@@ -16,19 +16,19 @@ Ha is a lightweight Python bot you can run from the terminal. It includes:
 Use the package in-place:
 
 ```bash
-PYTHONPATH=src python -m ha_bot
+PYTHONPATH=src python3 -m ha_bot
 ```
 
 Or send a single message:
 
 ```bash
-PYTHONPATH=src python -m ha_bot "hello"
+PYTHONPATH=src python3 -m ha_bot "hello"
 ```
 
 If you want an isolated memory file while testing:
 
 ```bash
-PYTHONPATH=src python -m ha_bot --memory-path .ha-memory.json
+PYTHONPATH=src python3 -m ha_bot --memory-path .ha-memory.json
 ```
 
 ## Commands
@@ -46,5 +46,5 @@ PYTHONPATH=src python -m ha_bot --memory-path .ha-memory.json
 ## Run tests
 
 ```bash
-PYTHONPATH=src python -m unittest discover -s tests
+PYTHONPATH=src python3 -m unittest discover -s tests
 ```
