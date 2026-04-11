@@ -1,0 +1,97 @@
+{
+  "config": {
+    "step": {
+      "auth": {
+        "title": "Authenticate with Bosch eBike Flow",
+        "description": "Bosch uses the mobile Flow app OAuth flow, so setup is manual:\n1. Copy the authorization URL below into a desktop browser.\n2. Sign in with your Bosch Flow / SingleKey ID account.\n3. After the redirect attempt, copy the full redirected URL or only the `code` query value and paste it here.\n\nAuthorization URL:\n{auth_url}",
+        "data": {
+          "code_input": "Authorization code or redirected URL"
+        }
+      },
+      "select_bike": {
+        "title": "Select eBike",
+        "description": "Choose which Bosch eBike to add to Home Assistant.",
+        "data": {
+          "bike_id": "eBike"
+        }
+      }
+    },
+    "error": {
+      "auth_error": "Authentication failed. Verify the code or redirected URL and try again.",
+      "api_error": "Bosch returned an API error while setting up the integration.",
+      "missing_code": "Paste either the full redirected URL or the authorization code.",
+      "no_bikes": "No Bosch eBikes were found for this account.",
+      "unknown": "Unexpected error while contacting Bosch."
+    },
+    "abort": {
+      "already_configured": "This Bosch eBike is already configured.",
+      "bike_not_found": "The selected Bosch eBike could not be found.",
+      "missing_verifier": "The Bosch authentication session expired. Restart setup and try again."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_level": {
+        "name": "Battery level"
+      },
+      "battery_remaining_energy": {
+        "name": "Battery remaining energy"
+      },
+      "battery_capacity": {
+        "name": "Battery capacity"
+      },
+      "maximum_range": {
+        "name": "Maximum range"
+      },
+      "minimum_range": {
+        "name": "Minimum range"
+      },
+      "odometer": {
+        "name": "Odometer"
+      },
+      "charge_cycles": {
+        "name": "Charge cycles"
+      },
+      "lifetime_energy_delivered": {
+        "name": "Lifetime energy delivered"
+      },
+      "last_update": {
+        "name": "Last update"
+      },
+      "drive_unit_software_version": {
+        "name": "Drive unit software version"
+      },
+      "battery_software_version": {
+        "name": "Battery software version"
+      },
+      "connect_module_software_version": {
+        "name": "ConnectModule software version"
+      },
+      "remote_control_software_version": {
+        "name": "Remote control software version"
+      }
+    },
+    "binary_sensor": {
+      "battery_charging": {
+        "name": "Battery charging"
+      },
+      "charger_connected": {
+        "name": "Charger connected"
+      },
+      "live_data_available": {
+        "name": "Live data available"
+      },
+      "lock_enabled": {
+        "name": "Lock enabled"
+      },
+      "alarm_enabled": {
+        "name": "Alarm enabled"
+      }
+    },
+    "button": {
+      "refresh_data": {
+        "name": "Refresh data"
+      }
+    }
+  }
+}
