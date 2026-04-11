@@ -1,0 +1,60 @@
+{
+  "config": {
+    "step": {
+      "auth": {
+        "title": "Sign in with Bosch eBike Flow",
+        "description": "Open the authorization URL on a desktop browser, sign in, then paste the `code` query parameter from the redirect URL back into Home Assistant.\n\nAuthorization URL:\n{auth_url}",
+        "data": {
+          "code": "Authorization code (or full redirect URL)"
+        }
+      },
+      "select_bike": {
+        "title": "Select bike",
+        "data": {
+          "bike_id": "Bike"
+        }
+      }
+    },
+    "abort": {
+      "missing_code": "No authorization code was provided.",
+      "missing_verifier": "PKCE verifier missing. Please restart setup.",
+      "oauth_error": "OAuth token response was invalid.",
+      "bike_not_found": "Selected bike could not be found."
+    },
+    "error": {
+      "auth_error": "Authentication failed. Check the code and try again.",
+      "api_error": "Could not reach Bosch services.",
+      "no_bikes": "No bikes were found for this account.",
+      "unknown": "Unexpected error."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Bosch Flow options",
+        "data": {
+          "scan_interval": "Update interval (minutes)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_level": { "name": "Battery" },
+      "battery_remaining_energy": { "name": "Remaining energy" },
+      "battery_capacity": { "name": "Battery capacity" },
+      "battery_reachable_max_range": { "name": "Reachable range (max)" },
+      "battery_reachable_min_range": { "name": "Reachable range (min)" },
+      "total_distance": { "name": "Odometer" },
+      "charge_cycles": { "name": "Charge cycles" },
+      "lifetime_energy_delivered": { "name": "Lifetime energy delivered" },
+      "drive_unit_software_version": { "name": "Drive unit software" },
+      "battery_software_version": { "name": "Battery software" },
+      "connected_module_software_version": { "name": "ConnectModule software" },
+      "remote_control_software_version": { "name": "Remote control software" }
+    },
+    "binary_sensor": {
+      "battery_charging": { "name": "Charging" }
+    }
+  }
+}

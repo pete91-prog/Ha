@@ -1,0 +1,13 @@
+{
+  "domain": "bosch_flow",
+  "name": "Bosch eBike Flow",
+  "codeowners": ["@cursor-agent"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/pete91-prog/Ha",
+  "integration_type": "device",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/pete91-prog/Ha/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
