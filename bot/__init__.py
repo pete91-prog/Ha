@@ -1,0 +1,2 @@
+"""Simple command bot package."""
+
