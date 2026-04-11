@@ -1,0 +1,11 @@
+{
+  "domain": "bosch_ebike",
+  "name": "Bosch eBike Flow",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/your-repo/ha-bosch-ebike-flow",
+  "integration_type": "device",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "1.0.0"
+}

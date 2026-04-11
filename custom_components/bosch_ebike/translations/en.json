@@ -1,0 +1,71 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bosch eBike Flow Setup",
+        "description": "Connect your Bosch eBike to Home Assistant using your eBike Flow app credentials."
+      },
+      "auth": {
+        "title": "Authenticate with Bosch",
+        "description": "1. Open this link in a **desktop browser**: [{auth_url}]({auth_url})\n2. **Enable Developer Tools** (F12) before logging in\n3. Log in with your **Bosch eBike Flow** credentials\n4. After login, you'll see an error page — this is expected\n5. In Developer Tools **Network** tab, find the failed redirect\n6. Copy the full URL (starts with `onebikeapp-ios://...`)\n7. Paste the URL or just the code below:",
+        "data": {
+          "code": "Authorization URL or code"
+        }
+      },
+      "select_bike": {
+        "title": "Select Your eBike",
+        "description": "Multiple eBikes found on your account. Please select which one to add.",
+        "data": {
+          "bike_id": "eBike"
+        }
+      }
+    },
+    "error": {
+      "auth_error": "Authentication failed. Please check your credentials and try again.",
+      "api_error": "Failed to communicate with Bosch servers. Please try again later.",
+      "no_bikes": "No eBikes found on your account. Make sure your bike is registered in the Bosch eBike Flow app.",
+      "unknown": "An unexpected error occurred. Please try again."
+    },
+    "abort": {
+      "already_configured": "This eBike is already configured.",
+      "missing_code": "No authorization code was provided.",
+      "missing_verifier": "Session expired. Please restart the setup.",
+      "bike_not_found": "The selected bike could not be found."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Bosch eBike Flow Options",
+        "description": "Configure polling interval for your eBike.",
+        "data": {
+          "scan_interval": "Update interval (minutes)"
+        },
+        "data_description": {
+          "scan_interval": "Minimum is 1 minute. Default is 5 minutes."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_level": { "name": "Battery Level" },
+      "battery_remaining_energy": { "name": "Battery Remaining Energy" },
+      "battery_capacity": { "name": "Battery Capacity" },
+      "reachable_range_max": { "name": "Reachable Range (Max)" },
+      "reachable_range_min": { "name": "Reachable Range (Min)" },
+      "total_distance": { "name": "Total Distance" },
+      "charge_cycles": { "name": "Charge Cycles" },
+      "lifetime_energy_delivered": { "name": "Lifetime Energy Delivered" },
+      "drive_unit_software": { "name": "Drive Unit Software" },
+      "battery_software": { "name": "Battery Software" },
+      "connect_module_software": { "name": "ConnectModule Software" }
+    },
+    "binary_sensor": {
+      "battery_charging": { "name": "Battery Charging" },
+      "charger_connected": { "name": "Charger Connected" },
+      "lock_enabled": { "name": "Lock" },
+      "alarm_enabled": { "name": "Alarm" }
+    }
+  }
+}
