@@ -16,20 +16,20 @@ It gives you a small but useful bot foundation instead of a placeholder script:
 Run the bot directly with Python:
 
 ```bash
-python -m ha_bot
+python3 -m ha_bot
 ```
 
 Or send a single message without entering the interactive shell:
 
 ```bash
-python -m ha_bot "add todo ship the first version"
-python -m ha_bot /todo list
+python3 -m ha_bot "add todo ship the first version"
+python3 -m ha_bot /todo list
 ```
 
 If you want an installed command, use the project metadata in `pyproject.toml`:
 
 ```bash
-pip install -e .
+python3 -m pip install -e .
 ha-bot
 ```
 
@@ -37,7 +37,7 @@ By default, the bot stores its state in `.ha_bot_state.json` in the current dire
 You can choose a different state file:
 
 ```bash
-python -m ha_bot --state-file /tmp/ha-bot.json
+python3 -m ha_bot --state-file /tmp/ha-bot.json
 ```
 
 ## Commands
@@ -68,7 +68,7 @@ The bot also understands a few plain-language prompts such as:
 ## Example session
 
 ```text
-$ python -m ha_bot
+$ python3 -m ha_bot
 Ha Bot is ready. Type /help for commands, or /quit to exit.
 you> my name is Riley
 ha> Nice to meet you, Riley. I'll remember that.
@@ -86,7 +86,7 @@ ha> Bye! Your memory and todos are saved.
 ## Running tests
 
 ```bash
-python -m unittest discover -s tests
+python3 -m unittest discover -s tests
 ```
 
 ## Project layout
