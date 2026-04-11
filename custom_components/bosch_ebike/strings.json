@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bosch eBike Flow"
+      },
+      "auth": {
+        "title": "Authenticate with Bosch",
+        "description": "Open this URL in a desktop browser and sign in to Bosch Flow:\n\n{auth_url}\n\nAfter Bosch tries to redirect to the mobile app, copy either the full redirect URL or just the code=... value and paste it below.",
+        "data": {
+          "code": "Authorization code or redirect URL"
+        }
+      },
+      "select_bike": {
+        "title": "Select eBike",
+        "description": "Multiple bikes were found in your Bosch account. Select the one to add to Home Assistant.",
+        "data": {
+          "bike_id": "Bike"
+        }
+      }
+    },
+    "error": {
+      "missing_code": "Enter the authorization code or full redirect URL from the Bosch login flow.",
+      "auth_error": "Authentication with Bosch failed.",
+      "api_error": "Bosch servers returned an unexpected response.",
+      "no_bikes": "No Bosch Flow bikes were found for this account.",
+      "bike_not_found": "The selected bike could not be found.",
+      "unknown": "An unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "This bike is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_level": {
+        "name": "Battery level"
+      },
+      "battery_remaining_energy": {
+        "name": "Battery remaining energy"
+      },
+      "battery_capacity": {
+        "name": "Battery capacity"
+      },
+      "battery_reachable_range": {
+        "name": "Reachable range"
+      },
+      "total_distance": {
+        "name": "Total distance"
+      },
+      "charge_cycles": {
+        "name": "Charge cycles"
+      },
+      "lifetime_energy_delivered": {
+        "name": "Lifetime energy delivered"
+      },
+      "last_live_update": {
+        "name": "Last live update"
+      },
+      "drive_unit_software_version": {
+        "name": "Drive unit software"
+      },
+      "battery_software_version": {
+        "name": "Battery software"
+      },
+      "connected_module_software_version": {
+        "name": "ConnectModule software"
+      }
+    },
+    "binary_sensor": {
+      "battery_charging": {
+        "name": "Battery charging"
+      },
+      "live_data_available": {
+        "name": "Live data available"
+      },
+      "charger_connected": {
+        "name": "Charger connected"
+      },
+      "lock_enabled": {
+        "name": "Lock enabled"
+      },
+      "alarm_enabled": {
+        "name": "Alarm enabled"
+      }
+    }
+  }
+}
