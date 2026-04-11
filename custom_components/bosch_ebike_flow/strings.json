@@ -1,0 +1,71 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bosch eBike Flow",
+        "description": "Connect your Bosch eBike (Gen 4+) to Home Assistant via the Bosch eBike Flow cloud API.\n\nYou will be guided through a secure OAuth2 login."
+      },
+      "auth": {
+        "title": "Authenticate with Bosch",
+        "description": "**You MUST use a desktop or laptop browser for this step — not a phone or tablet.**\n\n1. Copy the URL below and paste it into a **new browser tab** on your computer:\n\n   `{auth_url}`\n\n2. Log in with your **Bosch eBike Flow** app credentials.\n\n3. After logging in the browser will attempt a redirect and show an error — that is expected.\n\n4. Open the browser developer tools (`F12`), go to the **Network** tab and look for a request whose URL starts with `onebikeapp-ios://`.\n\n5. In that URL, copy the value of the `code=` parameter (the random string after `code=`).\n\n6. Paste the code (or the full redirect URL) into the field below.",
+        "data": {
+          "code": "Authorization Code (or full redirect URL)"
+        }
+      },
+      "select_bike": {
+        "title": "Select Your eBike",
+        "description": "Multiple eBikes were found on your account. Select the one you want to add.",
+        "data": {
+          "bike_id": "eBike"
+        }
+      }
+    },
+    "error": {
+      "auth_error": "Authentication failed. Please try again with a fresh code.",
+      "api_error": "Could not communicate with the Bosch servers. Try again later.",
+      "no_bikes": "No eBikes found on this account. Make sure your bike is registered in the Bosch eBike Flow app.",
+      "invalid_code": "The code or URL you pasted does not look valid. Please try again.",
+      "unknown": "An unexpected error occurred. Check the Home Assistant logs for details."
+    },
+    "abort": {
+      "already_configured": "This eBike is already configured.",
+      "bike_not_found": "The selected bike could not be found.",
+      "missing_code": "No authorisation code was provided.",
+      "missing_verifier": "Session expired. Please start the setup again.",
+      "invalid_code": "The authorisation code is invalid."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Bosch eBike Flow Options",
+        "description": "No options are currently available."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_level": { "name": "Battery Level" },
+      "battery_remaining_energy": { "name": "Battery Remaining Energy" },
+      "battery_capacity": { "name": "Battery Capacity" },
+      "reachable_range_eco": { "name": "Reachable Range (Eco)" },
+      "reachable_range_tour": { "name": "Reachable Range (Tour)" },
+      "reachable_range_sport": { "name": "Reachable Range (Sport)" },
+      "reachable_range_turbo": { "name": "Reachable Range (Turbo)" },
+      "total_distance": { "name": "Total Distance" },
+      "charge_cycles": { "name": "Charge Cycles" },
+      "lifetime_energy_delivered": { "name": "Lifetime Energy Delivered" },
+      "drive_unit_software_version": { "name": "Drive Unit Firmware" },
+      "battery_software_version": { "name": "Battery Firmware" },
+      "connected_module_software_version": { "name": "ConnectModule Firmware" },
+      "remote_control_software_version": { "name": "Remote Control Firmware" }
+    },
+    "binary_sensor": {
+      "battery_charging": { "name": "Battery Charging" },
+      "charger_connected": { "name": "Charger Connected" },
+      "lock_enabled": { "name": "Lock Enabled" },
+      "alarm_enabled": { "name": "Alarm Enabled" },
+      "live_data_available": { "name": "Live Data Available" }
+    }
+  }
+}
