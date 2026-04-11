@@ -24,6 +24,18 @@ Custom Home Assistant integration for Bosch Flow eBikes (Gen 4+ smart system).
 
 ## Installation
 
+### One-click via HACS (recommended)
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=pete91-prog&repository=Ha&category=integration)
+
+1. Click the button above.
+2. Confirm adding this repository to HACS as an **Integration**.
+3. Install **Bosch Flow eBike** from HACS.
+4. Restart Home Assistant.
+5. Go to **Settings → Devices & Services → Add Integration** and add **Bosch Flow eBike**.
+
+### Manual install
+
 1. Copy `custom_components/bosch_flow` into your Home Assistant config directory:
    - `<config>/custom_components/bosch_flow`
 2. Restart Home Assistant.
