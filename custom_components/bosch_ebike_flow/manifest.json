@@ -1,0 +1,16 @@
+{
+  "domain": "bosch_ebike_flow",
+  "name": "Bosch eBike Flow",
+  "codeowners": [
+    "@cursor-agent"
+  ],
+  "config_flow": true,
+  "documentation": "https://www.home-assistant.io/integrations/",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "loggers": [
+    "custom_components.bosch_ebike_flow"
+  ],
+  "requirements": [],
+  "version": "0.1.0"
+}
