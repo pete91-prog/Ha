@@ -1,0 +1,16 @@
+{
+  "name": "Bosch eBike Flow",
+  "content_in_root": false,
+  "domains": [
+    "bosch_ebike"
+  ],
+  "country": [
+    "DE",
+    "US",
+    "NL",
+    "GB",
+    "AT",
+    "CH"
+  ],
+  "render_readme": true
+}
