@@ -70,14 +70,28 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         raise ConfigEntryNotReady
 
     hass.data.setdefault(DOMAIN, {})
-    hass.data[DOMAIN][entry.entry_id] = {KEY_COORDINATOR: coordinator}
+    hass.data[DOMAIN][entry.entry_id] = {
+        KEY_COORDINATOR: coordinator,
+        "_options_snapshot": dict(entry.options),
+    }
 
-    entry.async_on_unload(entry.add_update_listener(_async_reload_options))
+    entry.async_on_unload(entry.add_update_listener(_async_reload_if_options_changed))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
 
 
-async def _async_reload_options(hass: HomeAssistant, entry: ConfigEntry) -> None:
+async def _async_reload_if_options_changed(
+    hass: HomeAssistant, entry: ConfigEntry
+) -> None:
+    """Reload when options change; ignore data-only updates (e.g. OAuth token refresh)."""
+    domain_data = hass.data.get(DOMAIN, {}).get(entry.entry_id)
+    if not isinstance(domain_data, dict):
+        return
+    prev = domain_data.get("_options_snapshot")
+    current = dict(entry.options)
+    if prev == current:
+        return
+    domain_data["_options_snapshot"] = current
     await hass.config_entries.async_reload(entry.entry_id)
 
 
