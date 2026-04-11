@@ -2,14 +2,25 @@
 
 from __future__ import annotations
 
+import importlib.util
+from pathlib import Path
 import unittest
 
-from custom_components.bosch_ebike.model import (
-    build_bike_name,
-    charge_cycle_attributes,
-    combine_bike_data,
-    extract_authorization_code,
-)
+
+def _load_model_module():
+    module_path = Path(__file__).resolve().parents[1] / "custom_components" / "bosch_ebike" / "model.py"
+    spec = importlib.util.spec_from_file_location("bosch_ebike_model", module_path)
+    module = importlib.util.module_from_spec(spec)
+    assert spec is not None and spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
+
+
+MODEL = _load_model_module()
+build_bike_name = MODEL.build_bike_name
+charge_cycle_attributes = MODEL.charge_cycle_attributes
+combine_bike_data = MODEL.combine_bike_data
+extract_authorization_code = MODEL.extract_authorization_code
 
 
 class BoschFlowModelTests(unittest.TestCase):
