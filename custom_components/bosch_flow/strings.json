@@ -1,0 +1,72 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bosch Flow eBike setup",
+        "description": "Sign in to your Bosch Flow account and link one bike."
+      },
+      "auth": {
+        "title": "Authenticate Bosch Flow",
+        "description": "Open this URL in a desktop browser, complete login, then paste the returned code or full redirect URL.\n\n{auth_url}",
+        "data": {
+          "code": "Authorization code"
+        }
+      },
+      "select_bike": {
+        "title": "Select eBike",
+        "description": "Multiple bikes were found. Select the bike to add.",
+        "data": {
+          "bike_id": "Bike"
+        }
+      }
+    },
+    "error": {
+      "auth_error": "Authentication failed",
+      "api_error": "Bosch API request failed",
+      "no_bikes": "No bikes found for this account",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This bike is already configured",
+      "missing_code": "No authorization code provided",
+      "missing_verifier": "Authorization verifier missing",
+      "bike_not_found": "Selected bike was not found"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_level": {
+        "name": "Battery Level"
+      },
+      "battery_remaining_energy": {
+        "name": "Battery Remaining Energy"
+      },
+      "battery_capacity": {
+        "name": "Battery Capacity"
+      },
+      "reachable_range": {
+        "name": "Reachable Range"
+      },
+      "odometer": {
+        "name": "Odometer"
+      },
+      "charge_cycles": {
+        "name": "Charge Cycles"
+      },
+      "connected_module_software_version": {
+        "name": "Connected Module Software Version"
+      }
+    },
+    "binary_sensor": {
+      "battery_charging": {
+        "name": "Battery Charging"
+      },
+      "charger_connected": {
+        "name": "Charger Connected"
+      },
+      "bike_locked": {
+        "name": "Bike Locked"
+      }
+    }
+  }
+}

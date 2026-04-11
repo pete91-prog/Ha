@@ -1,0 +1,12 @@
+{
+  "domain": "bosch_flow",
+  "name": "Bosch Flow eBike",
+  "codeowners": ["@cursor-agent"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/bosch-ebike/flow-app",
+  "integration_type": "device",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "0.1.0"
+}
