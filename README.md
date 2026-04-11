@@ -17,21 +17,21 @@ external APIs or credentials.
 Start the interactive bot:
 
 ```bash
-python -m ha_bot
+python3 -m ha_bot
 ```
 
 Send a single message:
 
 ```bash
-python -m ha_bot "help"
-python -m ha_bot "remember favorite_color = blue"
-python -m ha_bot "todo add ship the bot"
+python3 -m ha_bot "help"
+python3 -m ha_bot "remember favorite_color = blue"
+python3 -m ha_bot "todo add ship the bot"
 ```
 
 Use a custom state file:
 
 ```bash
-python -m ha_bot --state-file /tmp/ha-bot.json
+python3 -m ha_bot --state-file /tmp/ha-bot.json
 ```
 
 ## Commands
@@ -54,5 +54,5 @@ python -m ha_bot --state-file /tmp/ha-bot.json
 ## Run tests
 
 ```bash
-python -m unittest discover -s tests
+python3 -m unittest discover -s tests
 ```
