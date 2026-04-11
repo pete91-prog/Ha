@@ -1,0 +1,57 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bosch eBike Flow Setup",
+        "description": "Connect your Bosch eBike to Home Assistant using your Bosch eBike Flow account."
+      },
+      "auth": {
+        "title": "Authenticate with Bosch",
+        "description": "**You must use a desktop / laptop browser** (not a phone or tablet).\n\n1. Copy this URL and open it in a **new browser tab**:\n\n`{auth_url}`\n\n2. Log in with your **Bosch eBike Flow** credentials.\n\n3. After login, the page will try to redirect and fail — this is expected.\n\n4. Open the browser **Developer Tools** (F12) and click the **Network** tab.\n\n5. Find the request starting with `onebikeapp-ios` (it will be red / failed).\n\n6. Copy the value of the `code` parameter from that URL.\n\n7. Paste the code below:",
+        "data": {
+          "code": "Authorization Code"
+        }
+      },
+      "select_bike": {
+        "title": "Select Your eBike",
+        "description": "Multiple eBikes found on your account. Please select which one to add.",
+        "data": {
+          "bike_id": "eBike"
+        }
+      }
+    },
+    "error": {
+      "auth_error": "Authentication failed. Please check the code and try again.",
+      "api_error": "Unable to reach the Bosch servers. Please try again later.",
+      "no_bikes": "No eBikes found on your account. Make sure your bike is registered in the Bosch eBike Flow app.",
+      "unknown": "An unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "This eBike is already configured.",
+      "missing_code": "No authorization code was provided.",
+      "bike_not_found": "The selected bike could not be found."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_level": { "name": "Battery Level" },
+      "battery_remaining_energy": { "name": "Battery Remaining Energy" },
+      "battery_capacity": { "name": "Battery Capacity" },
+      "range_max": { "name": "Range (Eco)" },
+      "range_min": { "name": "Range (Turbo)" },
+      "total_distance": { "name": "Total Distance" },
+      "charge_cycles": { "name": "Charge Cycles" },
+      "lifetime_energy": { "name": "Lifetime Energy Delivered" },
+      "drive_unit_sw": { "name": "Drive Unit Software" },
+      "battery_sw": { "name": "Battery Software" },
+      "connect_module_sw": { "name": "ConnectModule Software" },
+      "remote_control_sw": { "name": "Remote Control Software" }
+    },
+    "binary_sensor": {
+      "battery_charging": { "name": "Battery Charging" },
+      "charger_connected": { "name": "Charger Connected" },
+      "lock_enabled": { "name": "Lock Enabled" },
+      "alarm_enabled": { "name": "Alarm Enabled" }
+    }
+  }
+}
