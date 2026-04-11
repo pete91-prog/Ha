@@ -1,0 +1,6 @@
+{
+  "name": "Bosch eBike Flow",
+  "render_readme": true,
+  "domains": ["bosch_ebike"],
+  "homeassistant": "2025.1.0"
+}

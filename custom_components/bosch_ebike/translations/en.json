@@ -1,0 +1,97 @@
+{
+  "title": "Bosch eBike Flow",
+  "config": {
+    "step": {
+      "auth": {
+        "title": "Authenticate with Bosch Flow",
+        "description": "Open the following URL in a desktop browser and sign in with your Bosch Flow account:\n\n`{auth_url}`\n\nWhen Bosch redirects to `onebikeapp-ios://...`, copy the full redirect URL or just the `code=` value and paste it below.",
+        "data": {
+          "code": "Authorization code or redirect URL"
+        }
+      },
+      "select_bike": {
+        "title": "Choose bike",
+        "description": "Multiple e-bikes were found on your Bosch account. Select the bike you want to add.",
+        "data": {
+          "bike_id": "Bike"
+        }
+      }
+    },
+    "error": {
+      "auth_error": "Bosch authentication failed.",
+      "api_error": "Could not communicate with Bosch Flow.",
+      "no_bikes": "No Bosch Flow bikes were found for this account.",
+      "missing_code": "The authorization code could not be extracted.",
+      "missing_verifier": "The login flow expired. Start again.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This bike is already configured.",
+      "bike_not_found": "The selected bike was not found."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Bosch eBike Flow options",
+        "data": {
+          "scan_interval_minutes": "Polling interval in minutes"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_level": {
+        "name": "Battery level"
+      },
+      "battery_remaining_energy": {
+        "name": "Battery remaining energy"
+      },
+      "battery_capacity": {
+        "name": "Battery capacity"
+      },
+      "battery_reachable_max_range": {
+        "name": "Reachable max range"
+      },
+      "battery_reachable_min_range": {
+        "name": "Reachable min range"
+      },
+      "total_distance": {
+        "name": "Total distance"
+      },
+      "charge_cycles": {
+        "name": "Charge cycles"
+      },
+      "lifetime_energy_delivered": {
+        "name": "Lifetime energy delivered"
+      },
+      "drive_unit_software_version": {
+        "name": "Drive unit software version"
+      },
+      "battery_software_version": {
+        "name": "Battery software version"
+      },
+      "connected_module_software_version": {
+        "name": "Connected module software version"
+      },
+      "remote_control_software_version": {
+        "name": "Remote control software version"
+      }
+    },
+    "binary_sensor": {
+      "battery_charging": {
+        "name": "Battery charging"
+      },
+      "charger_connected": {
+        "name": "Charger connected"
+      },
+      "lock_enabled": {
+        "name": "Lock enabled"
+      },
+      "alarm_enabled": {
+        "name": "Alarm enabled"
+      }
+    }
+  }
+}
