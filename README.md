@@ -22,6 +22,12 @@ Custom Home Assistant integration for Bosch Flow eBikes (Gen 4+ smart system).
   - Charger connected
   - Bike locked
 
+## Node-RED Automations
+
+Importable Node-RED automations for Home Assistant Supervised are available in
+[`nodered/`](nodered/). The included flow can notify on low battery, charging
+target reached, charger connection changes, and lock state changes.
+
 ## Installation
 
 ### One-click via HACS (recommended)
