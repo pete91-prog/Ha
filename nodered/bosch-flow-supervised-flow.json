@@ -1,0 +1,530 @@
+[
+  {
+    "id": "bf_tab_automations",
+    "type": "tab",
+    "label": "Bosch Flow eBike Automations",
+    "disabled": false,
+    "info": "Import this flow into the Home Assistant Supervised Node-RED add-on. Replace the placeholder Bosch Flow entity IDs with the entity IDs created by your Home Assistant instance."
+  },
+  {
+    "id": "bf_ha_supervised",
+    "type": "server",
+    "name": "Home Assistant Supervised",
+    "version": 5,
+    "addon": true,
+    "rejectUnauthorizedCerts": true,
+    "ha_boolean": "y|yes|true|on|home|open",
+    "connectionDelay": true,
+    "cacheJson": true,
+    "heartbeat": false,
+    "heartbeatInterval": "30",
+    "areaSelector": "friendlyName",
+    "deviceSelector": "friendlyName",
+    "entitySelector": "friendlyName",
+    "statusSeparator": ": ",
+    "statusYear": "hidden",
+    "statusMonth": "short",
+    "statusDay": "numeric",
+    "statusHourCycle": "default",
+    "statusTimeFormat": "h:m",
+    "enableGlobalContextStore": false
+  },
+  {
+    "id": "bf_comment_setup",
+    "type": "comment",
+    "z": "bf_tab_automations",
+    "name": "Setup required",
+    "info": "Before enabling this flow, replace these placeholder entity IDs with your Bosch Flow entities:\n\n- sensor.bosch_ebike_battery_level\n- binary_sensor.bosch_ebike_battery_charging\n- binary_sensor.bosch_ebike_charger_connected\n- binary_sensor.bosch_ebike_bike_locked\n\nOptional environment variables on the Node-RED add-on:\n\n- LOW_BATTERY_PERCENT, default 25\n- CHARGE_TARGET_PERCENT, default 90",
+    "x": 170,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "bf_battery_changed_low",
+    "type": "server-state-changed",
+    "z": "bf_tab_automations",
+    "name": "Battery level changed",
+    "server": "bf_ha_supervised",
+    "version": 6,
+    "outputs": 1,
+    "exposeAsEntityConfig": "",
+    "entities": {
+      "entity": [
+        "sensor.bosch_ebike_battery_level"
+      ],
+      "substring": [],
+      "regex": []
+    },
+    "outputInitially": false,
+    "stateType": "num",
+    "ifState": "",
+    "ifStateType": "str",
+    "ifStateOperator": "is",
+    "outputOnlyOnStateChange": true,
+    "for": "0",
+    "forType": "num",
+    "forUnits": "minutes",
+    "ignorePrevStateNull": false,
+    "ignorePrevStateUnknown": false,
+    "ignorePrevStateUnavailable": false,
+    "ignoreCurrentStateUnknown": true,
+    "ignoreCurrentStateUnavailable": true,
+    "outputProperties": [
+      {
+        "property": "payload",
+        "propertyType": "msg",
+        "value": "",
+        "valueType": "entityState"
+      },
+      {
+        "property": "data",
+        "propertyType": "msg",
+        "value": "",
+        "valueType": "eventData"
+      }
+    ],
+    "x": 150,
+    "y": 140,
+    "wires": [
+      [
+        "bf_store_low_battery"
+      ]
+    ]
+  },
+  {
+    "id": "bf_store_low_battery",
+    "type": "function",
+    "z": "bf_tab_automations",
+    "name": "Store battery level",
+    "func": "const level = Number(msg.payload);\nif (!Number.isFinite(level)) {\n    return null;\n}\nmsg.batteryLevel = level;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 140,
+    "wires": [
+      [
+        "bf_current_charging_low"
+      ]
+    ]
+  },
+  {
+    "id": "bf_current_charging_low",
+    "type": "api-current-state",
+    "z": "bf_tab_automations",
+    "name": "Read charging state",
+    "server": "bf_ha_supervised",
+    "version": 3,
+    "outputs": 1,
+    "halt_if": "",
+    "halt_if_type": "str",
+    "halt_if_compare": "is",
+    "entity_id": "binary_sensor.bosch_ebike_battery_charging",
+    "state_type": "str",
+    "blockInputOverrides": false,
+    "outputProperties": [
+      {
+        "property": "charging",
+        "propertyType": "msg",
+        "value": "",
+        "valueType": "entityState"
+      }
+    ],
+    "x": 640,
+    "y": 140,
+    "wires": [
+      [
+        "bf_low_battery_logic"
+      ]
+    ]
+  },
+  {
+    "id": "bf_low_battery_logic",
+    "type": "function",
+    "z": "bf_tab_automations",
+    "name": "Low battery when not charging",
+    "func": "const level = Number(msg.batteryLevel);\nconst threshold = Number(env.get(\"LOW_BATTERY_PERCENT\") || 25);\nconst resetLevel = threshold + 5;\nconst charging = msg.charging === true || msg.charging === \"on\" || msg.charging === \"true\";\n\nif (!Number.isFinite(level) || !Number.isFinite(threshold) || charging) {\n    return null;\n}\n\nif (level > resetLevel) {\n    context.set(\"notified\", false);\n    return null;\n}\n\nif (level > threshold || context.get(\"notified\") === true) {\n    return null;\n}\n\ncontext.set(\"notified\", true);\nmsg.notificationTitle = \"Bosch eBike battery low\";\nmsg.notificationMessage = `Battery is ${level}% (threshold ${threshold}%). Charge the bike soon.`;\nmsg.notificationId = \"bosch_flow_low_battery\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 910,
+    "y": 140,
+    "wires": [
+      [
+        "bf_notify_low_battery"
+      ]
+    ]
+  },
+  {
+    "id": "bf_notify_low_battery",
+    "type": "api-call-service",
+    "z": "bf_tab_automations",
+    "name": "Notify low battery",
+    "server": "bf_ha_supervised",
+    "version": 7,
+    "debugenabled": false,
+    "action": "persistent_notification.create",
+    "domain": "persistent_notification",
+    "service": "create",
+    "floorId": [],
+    "areaId": [],
+    "deviceId": [],
+    "entityId": [],
+    "labelId": [],
+    "data": "{\"title\":\"{{notificationTitle}}\",\"message\":\"{{notificationMessage}}\",\"notification_id\":\"{{notificationId}}\"}",
+    "dataType": "json",
+    "mergeContext": "",
+    "mustacheAltTags": false,
+    "outputProperties": [],
+    "queue": "none",
+    "x": 1180,
+    "y": 140,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "bf_battery_changed_charge",
+    "type": "server-state-changed",
+    "z": "bf_tab_automations",
+    "name": "Battery level changed",
+    "server": "bf_ha_supervised",
+    "version": 6,
+    "outputs": 1,
+    "exposeAsEntityConfig": "",
+    "entities": {
+      "entity": [
+        "sensor.bosch_ebike_battery_level"
+      ],
+      "substring": [],
+      "regex": []
+    },
+    "outputInitially": false,
+    "stateType": "num",
+    "ifState": "",
+    "ifStateType": "str",
+    "ifStateOperator": "is",
+    "outputOnlyOnStateChange": true,
+    "for": "0",
+    "forType": "num",
+    "forUnits": "minutes",
+    "ignorePrevStateNull": false,
+    "ignorePrevStateUnknown": false,
+    "ignorePrevStateUnavailable": false,
+    "ignoreCurrentStateUnknown": true,
+    "ignoreCurrentStateUnavailable": true,
+    "outputProperties": [
+      {
+        "property": "payload",
+        "propertyType": "msg",
+        "value": "",
+        "valueType": "entityState"
+      },
+      {
+        "property": "data",
+        "propertyType": "msg",
+        "value": "",
+        "valueType": "eventData"
+      }
+    ],
+    "x": 150,
+    "y": 240,
+    "wires": [
+      [
+        "bf_store_charge_battery"
+      ]
+    ]
+  },
+  {
+    "id": "bf_store_charge_battery",
+    "type": "function",
+    "z": "bf_tab_automations",
+    "name": "Store battery level",
+    "func": "const level = Number(msg.payload);\nif (!Number.isFinite(level)) {\n    return null;\n}\nmsg.batteryLevel = level;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 240,
+    "wires": [
+      [
+        "bf_current_charging_target"
+      ]
+    ]
+  },
+  {
+    "id": "bf_current_charging_target",
+    "type": "api-current-state",
+    "z": "bf_tab_automations",
+    "name": "Read charging state",
+    "server": "bf_ha_supervised",
+    "version": 3,
+    "outputs": 1,
+    "halt_if": "",
+    "halt_if_type": "str",
+    "halt_if_compare": "is",
+    "entity_id": "binary_sensor.bosch_ebike_battery_charging",
+    "state_type": "str",
+    "blockInputOverrides": false,
+    "outputProperties": [
+      {
+        "property": "charging",
+        "propertyType": "msg",
+        "value": "",
+        "valueType": "entityState"
+      }
+    ],
+    "x": 640,
+    "y": 240,
+    "wires": [
+      [
+        "bf_charge_target_logic"
+      ]
+    ]
+  },
+  {
+    "id": "bf_charge_target_logic",
+    "type": "function",
+    "z": "bf_tab_automations",
+    "name": "Charging target reached",
+    "func": "const level = Number(msg.batteryLevel);\nconst target = Number(env.get(\"CHARGE_TARGET_PERCENT\") || 90);\nconst resetLevel = target - 5;\nconst charging = msg.charging === true || msg.charging === \"on\" || msg.charging === \"true\";\n\nif (!Number.isFinite(level) || !Number.isFinite(target)) {\n    return null;\n}\n\nif (!charging || level < resetLevel) {\n    context.set(\"notified\", false);\n    return null;\n}\n\nif (level < target || context.get(\"notified\") === true) {\n    return null;\n}\n\ncontext.set(\"notified\", true);\nmsg.notificationTitle = \"Bosch eBike charge target reached\";\nmsg.notificationMessage = `Battery is ${level}% while charging. Unplug it if you want to stop at ${target}%.`;\nmsg.notificationId = \"bosch_flow_charge_target\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 900,
+    "y": 240,
+    "wires": [
+      [
+        "bf_notify_charge_target"
+      ]
+    ]
+  },
+  {
+    "id": "bf_notify_charge_target",
+    "type": "api-call-service",
+    "z": "bf_tab_automations",
+    "name": "Notify charge target",
+    "server": "bf_ha_supervised",
+    "version": 7,
+    "debugenabled": false,
+    "action": "persistent_notification.create",
+    "domain": "persistent_notification",
+    "service": "create",
+    "floorId": [],
+    "areaId": [],
+    "deviceId": [],
+    "entityId": [],
+    "labelId": [],
+    "data": "{\"title\":\"{{notificationTitle}}\",\"message\":\"{{notificationMessage}}\",\"notification_id\":\"{{notificationId}}\"}",
+    "dataType": "json",
+    "mergeContext": "",
+    "mustacheAltTags": false,
+    "outputProperties": [],
+    "queue": "none",
+    "x": 1180,
+    "y": 240,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "bf_charger_changed",
+    "type": "server-state-changed",
+    "z": "bf_tab_automations",
+    "name": "Charger connection changed",
+    "server": "bf_ha_supervised",
+    "version": 6,
+    "outputs": 1,
+    "exposeAsEntityConfig": "",
+    "entities": {
+      "entity": [
+        "binary_sensor.bosch_ebike_charger_connected"
+      ],
+      "substring": [],
+      "regex": []
+    },
+    "outputInitially": false,
+    "stateType": "str",
+    "ifState": "",
+    "ifStateType": "str",
+    "ifStateOperator": "is",
+    "outputOnlyOnStateChange": true,
+    "for": "0",
+    "forType": "num",
+    "forUnits": "minutes",
+    "ignorePrevStateNull": true,
+    "ignorePrevStateUnknown": true,
+    "ignorePrevStateUnavailable": true,
+    "ignoreCurrentStateUnknown": true,
+    "ignoreCurrentStateUnavailable": true,
+    "outputProperties": [
+      {
+        "property": "payload",
+        "propertyType": "msg",
+        "value": "",
+        "valueType": "entityState"
+      }
+    ],
+    "x": 170,
+    "y": 340,
+    "wires": [
+      [
+        "bf_charger_message"
+      ]
+    ]
+  },
+  {
+    "id": "bf_charger_message",
+    "type": "function",
+    "z": "bf_tab_automations",
+    "name": "Build charger notification",
+    "func": "const connected = msg.payload === true || msg.payload === \"on\" || msg.payload === \"true\";\nmsg.notificationTitle = connected ? \"Bosch eBike charger connected\" : \"Bosch eBike charger disconnected\";\nmsg.notificationMessage = connected ? \"The eBike charger is connected.\" : \"The eBike charger is disconnected.\";\nmsg.notificationId = \"bosch_flow_charger_connected\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 450,
+    "y": 340,
+    "wires": [
+      [
+        "bf_notify_charger"
+      ]
+    ]
+  },
+  {
+    "id": "bf_notify_charger",
+    "type": "api-call-service",
+    "z": "bf_tab_automations",
+    "name": "Notify charger state",
+    "server": "bf_ha_supervised",
+    "version": 7,
+    "debugenabled": false,
+    "action": "persistent_notification.create",
+    "domain": "persistent_notification",
+    "service": "create",
+    "floorId": [],
+    "areaId": [],
+    "deviceId": [],
+    "entityId": [],
+    "labelId": [],
+    "data": "{\"title\":\"{{notificationTitle}}\",\"message\":\"{{notificationMessage}}\",\"notification_id\":\"{{notificationId}}\"}",
+    "dataType": "json",
+    "mergeContext": "",
+    "mustacheAltTags": false,
+    "outputProperties": [],
+    "queue": "none",
+    "x": 730,
+    "y": 340,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "bf_lock_changed",
+    "type": "server-state-changed",
+    "z": "bf_tab_automations",
+    "name": "Bike lock state changed",
+    "server": "bf_ha_supervised",
+    "version": 6,
+    "outputs": 1,
+    "exposeAsEntityConfig": "",
+    "entities": {
+      "entity": [
+        "binary_sensor.bosch_ebike_bike_locked"
+      ],
+      "substring": [],
+      "regex": []
+    },
+    "outputInitially": false,
+    "stateType": "str",
+    "ifState": "",
+    "ifStateType": "str",
+    "ifStateOperator": "is",
+    "outputOnlyOnStateChange": true,
+    "for": "0",
+    "forType": "num",
+    "forUnits": "minutes",
+    "ignorePrevStateNull": true,
+    "ignorePrevStateUnknown": true,
+    "ignorePrevStateUnavailable": true,
+    "ignoreCurrentStateUnknown": true,
+    "ignoreCurrentStateUnavailable": true,
+    "outputProperties": [
+      {
+        "property": "payload",
+        "propertyType": "msg",
+        "value": "",
+        "valueType": "entityState"
+      }
+    ],
+    "x": 170,
+    "y": 440,
+    "wires": [
+      [
+        "bf_lock_message"
+      ]
+    ]
+  },
+  {
+    "id": "bf_lock_message",
+    "type": "function",
+    "z": "bf_tab_automations",
+    "name": "Build lock notification",
+    "func": "const locked = msg.payload === true || msg.payload === \"on\" || msg.payload === \"true\";\nmsg.notificationTitle = locked ? \"Bosch eBike locked\" : \"Bosch eBike unlocked\";\nmsg.notificationMessage = locked ? \"The eBike lock state is now locked.\" : \"The eBike lock state is now unlocked.\";\nmsg.notificationId = \"bosch_flow_bike_locked\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 440,
+    "y": 440,
+    "wires": [
+      [
+        "bf_notify_lock"
+      ]
+    ]
+  },
+  {
+    "id": "bf_notify_lock",
+    "type": "api-call-service",
+    "z": "bf_tab_automations",
+    "name": "Notify lock state",
+    "server": "bf_ha_supervised",
+    "version": 7,
+    "debugenabled": false,
+    "action": "persistent_notification.create",
+    "domain": "persistent_notification",
+    "service": "create",
+    "floorId": [],
+    "areaId": [],
+    "deviceId": [],
+    "entityId": [],
+    "labelId": [],
+    "data": "{\"title\":\"{{notificationTitle}}\",\"message\":\"{{notificationMessage}}\",\"notification_id\":\"{{notificationId}}\"}",
+    "dataType": "json",
+    "mergeContext": "",
+    "mustacheAltTags": false,
+    "outputProperties": [],
+    "queue": "none",
+    "x": 710,
+    "y": 440,
+    "wires": [
+      []
+    ]
+  }
+]
