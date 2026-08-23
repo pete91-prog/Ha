@@ -1,0 +1,76 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MOVA ViAX",
+        "description": "Sign in with the same email and password you use in the MOVAhome or Dreamehome app. Use an ASCII-only password if login fails.",
+        "data": {
+          "username": "Email",
+          "password": "Password",
+          "brand": "Account type",
+          "region": "Region"
+        }
+      },
+      "select_device": {
+        "title": "Select mower",
+        "description": "Multiple mowers were found. Choose the one to add.",
+        "data": {
+          "device_id": "Mower"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate MOVA ViAX",
+        "description": "The saved MOVAhome / Dreamehome password is no longer valid.",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Email or password was rejected. Try an ASCII-only password if the app login works.",
+      "cannot_connect": "Could not reach the MOVA / Dreame cloud.",
+      "no_devices": "No robotic mowers were found on this account.",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This mower is already configured",
+      "device_not_found": "Selected mower was not found",
+      "reauth_successful": "Re-authentication was successful"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "MOVA ViAX options",
+        "data": {
+          "scan_interval": "Cloud poll interval (seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Battery"
+      },
+      "status": {
+        "name": "Status"
+      },
+      "device_code": {
+        "name": "Device code"
+      },
+      "firmware": {
+        "name": "Firmware"
+      }
+    },
+    "binary_sensor": {
+      "charging": {
+        "name": "Charging"
+      },
+      "error": {
+        "name": "Error"
+      }
+    }
+  }
+}

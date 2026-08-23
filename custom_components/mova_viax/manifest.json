@@ -1,0 +1,14 @@
+{
+  "domain": "mova_viax",
+  "name": "MOVA ViAX",
+  "codeowners": ["@pete91-prog"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/pete91-prog/Ha",
+  "integration_type": "device",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/pete91-prog/Ha/issues",
+  "loggers": ["custom_components.mova_viax"],
+  "requirements": [],
+  "version": "0.1.0"
+}
