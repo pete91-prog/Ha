@@ -1,0 +1,15 @@
+{
+  "entity": {
+    "sensor": {
+      "status": {
+        "default": "mdi:state-machine"
+      },
+      "device_code": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "firmware": {
+        "default": "mdi:chip"
+      }
+    }
+  }
+}
