@@ -55,6 +55,7 @@ class MovaViaxLawnMower(CoordinatorEntity[MovaViaxCoordinator], LawnMowerEntity)
     """Control a MOVA ViAX mower from Home Assistant."""
 
     _attr_has_entity_name = True
+    _attr_icon = "mdi:robot-mower"
     _attr_name = None
     _attr_supported_features = (
         LawnMowerEntityFeature.START_MOWING
